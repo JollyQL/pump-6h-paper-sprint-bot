@@ -35,19 +35,19 @@ import sys
 
 LAMPORTS = 1_000_000_000
 
-STAKE = 60_000_000            # 0.08 SOL probe
+STAKE = 60_000_000            # 0.06 SOL probe: smaller, more shots in 6h
 MIN_STAKE = 12_000_000        # above the 0.01 SOL round-trip floor
-SLIPPAGE_BPS = 1500           # 15%: curves move fast, fills matter
+SLIPPAGE_BPS = 1200           # 12%: tighter for the 6h window, fills still matter
 ENTRY_RISE = 1.20             # price vs first trade
 ENTRY_RISE_MAX = 4.0          # do not chase a coin already up 4x
 MIN_TRADES = 6
 MIN_REAL_SOL = 1_500_000_000  # 1.5 SOL real reserve: cap allows ~0.015+
 TAKE_PROFIT = 1.45
-TRAIL = 0.88                  # exit 15% under the best price since entry:
+TRAIL = 0.88                  # exit 12% under the best price since entry:
                               # fees take ~2.5% of a round trip, so a wider
                               # trail gives back too much of a small win
-STOP = 0.82                   # hard stop at -22%
-MAX_HOLD_SLOTS = 600          # ~5 minutes at 0.4s slots; a coin that has
+STOP = 0.82                   # hard stop at -18%: cut losers faster in 6h
+MAX_HOLD_SLOTS = 600          # ~4 minutes at 0.4s slots; a coin that has
                               # not moved by then is usually dead weight
                               # blocking one of only five slots
 BIG_SELL_SOL = 0.8            # a sell this size on a held coin ends it
